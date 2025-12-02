@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: writerclone-backend
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist database
+      - writer_data:/app/data
+      # Mount .env if exists, otherwise use environment variables
+      - ./backend/.env:/app/.env:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      # Ensure SQLite uses the volume path
+      - DATABASE_URL=sqlite:////app/data/writer.db
+
+  frontend:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: writerclone-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  writer_data:

@@ -1,0 +1,15 @@
+fastapi>=0.109.0
+uvicorn>=0.27.0
+pydantic>=2.5.3
+python-dotenv>=1.0.0
+httpx>=0.26.0
+requests
+sqlalchemy
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt==4.0.1
+python-multipart
+python-docx
+pymysql
+email-validator
+
